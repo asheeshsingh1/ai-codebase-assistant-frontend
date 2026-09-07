@@ -49,7 +49,7 @@ export default function CodeViewer() {
 
             {/* Monaco */}
             <MonacoViewer
-                language={selectedFile.language}
+                language={selectedFile.language ?? "plaintext"}
                 content={selectedFile.content}
                 highlightRanges={highlightRanges}
             />
