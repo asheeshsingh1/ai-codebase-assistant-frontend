@@ -27,8 +27,8 @@ export default function Sources({
     }, {});
 
     return (
-        <div className="mt-5 border-t border-slate-700 pt-4">
-            <h4 className="mb-3 text-sm font-semibold text-slate-400">
+        <div className="mt-5 border-t border-[rgba(151,168,194,0.16)] pt-4">
+            <h4 className="mb-3 text-[10px] font-bold tracking-[1.4px] uppercase text-[#8198c4]">
                 Sources
             </h4>
 

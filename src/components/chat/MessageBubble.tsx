@@ -22,10 +22,10 @@ export default function MessageBubble({
             }`}
         >
             <div
-                className={`max-w-4xl rounded-xl px-4 py-3 ${
+                className={`max-w-4xl rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     isUser
-                        ? "bg-indigo-600 text-white"
-                        : "border border-slate-800 bg-slate-900"
+                        ? "bg-gradient-to-br from-[#3c69ce] to-[#23428d] text-white shadow-[0_8px_24px_rgba(43,92,198,0.22)]"
+                        : "border border-[rgba(143,161,190,0.2)] bg-[#131d34]/85 text-[#dbe6f9]"
                 }`}
             >
                 {isUser ? (

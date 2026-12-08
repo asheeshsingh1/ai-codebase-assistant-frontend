@@ -39,15 +39,15 @@ export default function AddRepositoryModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
-            <div className="w-full max-w-lg rounded-lg bg-slate-900 p-6 shadow-xl">
-                <h2 className="mb-6 text-xl font-semibold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060a14]/75 backdrop-blur-sm">
+            <div className="w-full max-w-lg rounded-2xl border border-[rgba(143,161,190,0.22)] bg-[linear-gradient(145deg,rgba(27,39,62,0.96),rgba(16,24,42,0.98))] p-6 shadow-2xl">
+                <h2 className="font-display mb-5 text-lg font-bold text-[#e8edf5]">
                     Add Repository
                 </h2>
 
                 <div className="space-y-4">
                     <input
-                        className="w-full rounded border border-slate-700 bg-slate-800 p-3"
+                        className="w-full rounded-[10px] border border-[rgba(151,168,194,0.22)] bg-[#090e1c] p-3 text-sm text-[#e8edf5] placeholder:text-[#6b7a93] outline-none focus:border-[#91afff]"
                         placeholder="https://github.com/user/repo"
                         value={gitUrl}
                         onChange={(e) =>
@@ -56,7 +56,7 @@ export default function AddRepositoryModal({
                     />
 
                     <input
-                        className="w-full rounded border border-slate-700 bg-slate-800 p-3"
+                        className="w-full rounded-[10px] border border-[rgba(151,168,194,0.22)] bg-[#090e1c] p-3 text-sm text-[#e8edf5] placeholder:text-[#6b7a93] outline-none focus:border-[#91afff]"
                         placeholder="main (optional)"
                         value={branch}
                         onChange={(e) =>
@@ -65,10 +65,10 @@ export default function AddRepositoryModal({
                     />
                 </div>
 
-                <div className="mt-8 flex justify-end gap-3">
+                <div className="mt-7 flex justify-end gap-3">
                     <button
                         onClick={onClose}
-                        className="rounded border border-slate-600 px-4 py-2"
+                        className="rounded-[10px] border border-[#3b4a64] bg-[#121c2f]/60 px-4 py-2 text-xs font-bold text-[#e0e8f5] transition hover:border-[#7185a7]"
                     >
                         Cancel
                     </button>
@@ -76,7 +76,7 @@ export default function AddRepositoryModal({
                     <button
                         disabled={loading}
                         onClick={handleSubmit}
-                        className="rounded bg-blue-600 px-4 py-2 disabled:opacity-50"
+                        className="rounded-[10px] bg-[#e8efff] px-4 py-2 text-xs font-bold text-[#142447] transition hover:bg-white disabled:opacity-50"
                     >
                         {loading
                             ? "Adding..."

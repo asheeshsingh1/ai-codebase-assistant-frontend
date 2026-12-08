@@ -9,34 +9,33 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b1020;
+  --foreground: #e8edf5;
+  --surface-line: rgba(151, 168, 194, 0.16);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-manrope);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: radial-gradient(ellipse at 50% -20%, #1b2a49 0%, #0b1020 55%);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
 /* Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(71 85 105) transparent;
+    scrollbar-color: rgba(113, 133, 167, 0.45) transparent;
 }
 
 /* Chrome / Edge / Safari */
@@ -50,12 +49,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgb(71 85 105);
+    background: rgba(113, 133, 167, 0.45);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgb(100 116 139);
+    background: rgba(145, 175, 255, 0.65);
 }
 
 /*==========================================================
@@ -86,12 +85,12 @@ body {
 }
 
 .monaco-editor ::-webkit-scrollbar-thumb {
-    background: rgb(71 85 105);
+    background: rgba(113, 133, 167, 0.45);
     border-radius: 9999px;
 }
 
 .monaco-editor ::-webkit-scrollbar-thumb:hover {
-    background: rgb(100 116 139);
+    background: rgba(145, 175, 255, 0.65);
 }
 
 .citation-line {

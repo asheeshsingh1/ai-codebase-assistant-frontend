@@ -1,5 +1,7 @@
 "use client";
 
+import { Code2 } from "lucide-react";
+
 import { useRepository } from "@/context/RepositoryContext";
 import { useConversation } from "@/hooks/useConversation";
 
@@ -18,27 +20,35 @@ export default function ChatWindow() {
 
     if (!selectedRepository) {
         return (
-            <div className="flex h-full items-center justify-center text-slate-400">
-                Select a repository to begin chatting.
+            <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
+                <div className="grid h-11 w-11 place-items-center rounded-xl border border-[rgba(106,151,255,0.24)] bg-[rgba(69,111,209,0.18)] text-[#91b3ff]">
+                    <Code2 size={22} />
+                </div>
+                <h2 className="font-display text-base font-bold text-[#e8edf5]">
+                    Select a repository
+                </h2>
+                <p className="max-w-xs text-xs leading-relaxed text-[#9aa7bb]">
+                    Choose an indexed repository from the sidebar or add a new one to start asking questions.
+                </p>
             </div>
         );
     }
 
     return (
-        <div className="flex h-full flex-col">
-            <div className="border-b border-slate-800 p-5">
-                <h2 className="text-xl font-semibold">
-                    Repository: {selectedRepository.name}
+        <div className="flex h-full flex-col bg-[#0b1020]/40">
+            <div className="border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/55 px-5 py-4">
+                <h2 className="font-display text-base font-bold text-[#e8edf5]">
+                    {selectedRepository.name}
                 </h2>
 
-                <p className="mt-1 text-sm text-slate-400">
-                    URL: {selectedRepository.git_url}
+                <p className="mt-1 truncate text-xs text-[#8d9bb1]">
+                    {selectedRepository.git_url}
                 </p>
             </div>
 
             <div className="flex-1 overflow-y-auto">
                 {historyLoading ? (
-                    <div className="p-6 text-slate-400">
+                    <div className="p-6 text-sm text-[#8d9bb1]">
                         Loading chat history...
                     </div>
                 ) : (

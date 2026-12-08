@@ -16,21 +16,21 @@ export default function SidebarHeader({
 }: Props) {
     return (
         <div
-            className={`border-b border-slate-800 p-5 ${
+            className={`border-b border-[rgba(151,168,194,0.16)] px-5 py-4 ${
                 collapsed
                     ? "flex justify-center"
                     : "flex items-center justify-between"
             }`}
         >
             {!collapsed && (
-                <h2 className="text-xl font-bold">
+                <h2 className="font-display text-sm font-bold tracking-[0.08em] uppercase text-[#8198c4]">
                     Repositories
                 </h2>
             )}
 
             <button
                 onClick={onToggle}
-                className="rounded-md p-2 transition hover:bg-slate-800"
+                className="rounded-lg border border-transparent p-2 text-[#a9b5c7] transition hover:border-[rgba(151,168,194,0.2)] hover:bg-[#1b2940] hover:text-[#e8edf5]"
                 title={
                     collapsed
                         ? "Expand Sidebar"

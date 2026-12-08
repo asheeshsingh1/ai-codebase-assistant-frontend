@@ -156,7 +156,7 @@ export default function MonacoViewer({
             inherit: true,
             rules: [],
             colors: {
-                "editor.background": "#020617",
+                "editor.background": "#090e1c",
             },
         });
 

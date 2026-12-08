@@ -1,5 +1,7 @@
 "use client";
 
+import { FileCode2 } from "lucide-react";
+
 import { useCodeViewer } from "@/context/CodeViewerContext";
 import MonacoViewer from "./MonacoViewer";
 
@@ -12,7 +14,7 @@ export default function CodeViewer() {
 
     if (loading) {
         return (
-            <div className="flex h-full items-center justify-center text-slate-400">
+            <div className="flex h-full items-center justify-center text-sm text-[#8d9bb1]">
                 Loading file...
             </div>
         );
@@ -20,14 +22,16 @@ export default function CodeViewer() {
 
     if (!selectedFile) {
         return (
-            <div className="flex h-full flex-col items-center justify-center text-slate-500">
-                <div className="text-5xl">📄</div>
+            <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+                <div className="grid h-11 w-11 place-items-center rounded-xl border border-[rgba(106,151,255,0.22)] bg-[rgba(69,111,209,0.16)] text-[#91b3ff]">
+                    <FileCode2 size={22} />
+                </div>
 
-                <h2 className="mt-4 text-lg font-semibold">
+                <h2 className="font-display mt-4 text-base font-bold text-[#e8edf5]">
                     No file selected
                 </h2>
 
-                <p className="mt-2 text-sm">
+                <p className="mt-1.5 text-xs text-[#8d9bb1]">
                     Click a source citation to open the file.
                 </p>
             </div>
@@ -35,14 +39,14 @@ export default function CodeViewer() {
     }
 
     return (
-        <div className="flex h-full w-full flex-col overflow-hidden">
+        <div className="flex h-full w-full flex-col overflow-hidden bg-[#090e1c]">
             {/* Header */}
-            <div className="border-b border-slate-800 px-5 py-4">
-                <h2 className="truncate font-semibold">
+            <div className="border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/70 px-5 py-3.5">
+                <h2 className="truncate font-mono text-xs font-semibold text-[#dbe6f9]">
                     {selectedFile.relative_path}
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-[11px] uppercase tracking-wider text-[#8198c4]">
                     {selectedFile.language}
                 </p>
             </div>

@@ -24,10 +24,10 @@ export default function SidebarExpanded({
 }: Props) {
     return (
         <>
-            <div className="border-b border-slate-800 p-5">
+            <div className="border-b border-[rgba(151,168,194,0.16)] p-4">
                 <button
                     onClick={onAddRepository}
-                    className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium transition hover:bg-blue-700"
+                    className="w-full rounded-[10px] bg-[#e8efff] px-4 py-2.5 text-xs font-bold text-[#142447] shadow-[0_7px_22px_rgba(115,153,232,0.14)] transition hover:-translate-y-px hover:bg-white"
                 >
                     + Add Repository
                 </button>
@@ -35,31 +35,31 @@ export default function SidebarExpanded({
 
             <div className="flex-1 overflow-y-auto">
                 {isLoading ? (
-                    <div className="p-4 text-sm text-slate-400">
+                    <div className="p-4 text-sm text-[#8d9bb1]">
                         Loading repositories...
                     </div>
                 ) : (
                     repositories?.map((repo) => (
                         <div
                             key={repo.id}
-                            className={`border-b border-slate-800 transition ${
+                            className={`border-b border-[rgba(151,168,194,0.12)] transition ${
                                 selectedRepository?.id === repo.id
-                                    ? "bg-slate-800"
-                                    : "hover:bg-slate-800/60"
+                                    ? "border-l-2 border-l-[#91afff] bg-[rgba(67,111,209,0.18)]"
+                                    : "hover:bg-[#17233b]/60"
                             }`}
                         >
-                            <div className="flex items-start justify-between px-5 py-4">
+                            <div className="flex items-start justify-between px-4 py-3.5">
                                 <button
                                     onClick={() =>
                                         onSelectRepository(repo)
                                     }
                                     className="flex-1 text-left"
                                 >
-                                    <div className="font-medium">
+                                    <div className="font-display text-sm font-semibold text-[#e8edf5]">
                                         {repo.name}
                                     </div>
 
-                                    <div className="mt-2 text-xs">
+                                    <div className="mt-1.5 inline-flex items-center rounded-full bg-[rgba(67,111,209,0.16)] px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#a8c3ff]">
                                         {repo.status}
                                     </div>
                                 </button>
@@ -68,10 +68,10 @@ export default function SidebarExpanded({
                                     onClick={() =>
                                         onDeleteRepository(repo)
                                     }
-                                    className="ml-3 rounded p-2 text-slate-400 transition hover:bg-red-500/10 hover:text-red-500"
+                                    className="ml-2 rounded-lg p-2 text-[#8d9bb1] transition hover:bg-red-500/15 hover:text-red-400"
                                     title="Delete Repository"
                                 >
-                                    <Trash2 size={18} />
+                                    <Trash2 size={16} />
                                 </button>
                             </div>
                         </div>

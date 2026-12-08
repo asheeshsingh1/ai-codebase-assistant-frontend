@@ -23,10 +23,10 @@ export default function ChatInput({
     }
 
     return (
-        <div className="border-t border-slate-800 p-4">
+        <div className="border-t border-[rgba(151,168,194,0.16)] bg-[#090e1c]/65 p-4">
             <div className="flex gap-3">
                 <input
-                    className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-indigo-500"
+                    className="flex-1 rounded-[10px] border border-[rgba(151,168,194,0.22)] bg-[#090e1c] px-4 py-3 text-sm text-[#e8edf5] placeholder:text-[#6b7a93] outline-none transition focus:border-[#91afff] focus:ring-2 focus:ring-[#91afff]/20"
                     placeholder="Ask about this repository..."
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
@@ -40,7 +40,7 @@ export default function ChatInput({
                 <button
                     onClick={handleSubmit}
                     disabled={isLoading}
-                    className="rounded-lg bg-indigo-600 px-5 py-3 font-medium hover:bg-indigo-500 disabled:opacity-50"
+                    className="rounded-[10px] bg-[#e8efff] px-5 py-3 text-xs font-bold text-[#142447] shadow-[0_7px_22px_rgba(115,153,232,0.14)] transition hover:-translate-y-px hover:bg-white disabled:opacity-50"
                 >
                     Send
                 </button>

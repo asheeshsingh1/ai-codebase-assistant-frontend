@@ -75,7 +75,7 @@ export default function Sidebar() {
 
     return (
         <>
-            <aside className="flex h-full w-full flex-col border-r border-slate-800 bg-slate-900">
+            <aside className="flex h-full w-full flex-col border-r border-[rgba(151,168,194,0.16)] bg-[#0d1426]/80 backdrop-blur-sm">
                 <SidebarHeader
                     collapsed={collapsed}
                     onToggle={toggle}
