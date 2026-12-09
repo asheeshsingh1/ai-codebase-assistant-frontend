@@ -57,6 +57,11 @@ export function CodeViewerProvider({
         repositoryFileId: string,
         ranges: HighlightRange[],
     ) {
+        if (!repositoryFileId || repositoryFileId === "undefined") {
+            setError("Citation is missing a repository file ID.");
+            return;
+        }
+
         setLoading(true);
         setError(null);
 
@@ -71,7 +76,13 @@ export function CodeViewerProvider({
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 const detail = err.response?.data?.detail;
-                setError(typeof detail === "string" ? detail : "Unable to load file.");
+                if (typeof detail === "string") {
+                    setError(detail);
+                } else if (Array.isArray(detail) && detail[0]?.msg) {
+                    setError(String(detail[0].msg));
+                } else {
+                    setError("Unable to load file.");
+                }
             } else {
                 setError("Unable to load file.");
             }
