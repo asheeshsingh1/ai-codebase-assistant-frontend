@@ -36,8 +36,20 @@ function getLanguage(language: string) {
         case "java":
             return "java";
 
+        case "kt":
+        case "kts":
+        case "kotlin":
+            return "kotlin";
+
+        case "scala":
+            return "scala";
+
         case "go":
             return "go";
+
+        case "rs":
+        case "rust":
+            return "rust";
 
         case "c":
             return "c";
@@ -47,15 +59,122 @@ function getLanguage(language: string) {
         case "c++":
             return "cpp";
 
+        case "cs":
+        case "csharp":
+            return "csharp";
+
+        case "fs":
+        case "fsharp":
+            return "fsharp";
+
+        case "vb":
+            return "vb";
+
+        case "php":
+            return "php";
+
+        case "rb":
+        case "ruby":
+            return "ruby";
+
+        case "swift":
+            return "swift";
+
+        case "dart":
+            return "dart";
+
+        case "lua":
+            return "lua";
+
+        case "pl":
+        case "perl":
+            return "perl";
+
+        case "r":
+            return "r";
+
+        case "ex":
+        case "exs":
+        case "elixir":
+            return "elixir";
+
+        case "clj":
+        case "clojure":
+            return "clojure";
+
+        case "sol":
+            return "sol";
+
+        case "sql":
+        case "psql":
+            return "sql";
+
+        case "graphql":
+        case "gql":
+            return "graphql";
+
+        case "sh":
+        case "bash":
+        case "zsh":
+        case "shell":
+            return "shell";
+
+        case "ps1":
+        case "powershell":
+            return "powershell";
+
+        case "bat":
+        case "cmd":
+            return "bat";
+
+        case "dockerfile":
+            return "dockerfile";
+
+        case "hcl":
+        case "tf":
+            return "hcl";
+
+        case "html":
+        case "htm":
+        case "vue":
+        case "svelte":
+        case "astro":
+            return "html";
+
+        case "css":
+            return "css";
+
+        case "scss":
+        case "sass":
+            return "scss";
+
+        case "less":
+            return "less";
+
+        case "xml":
+        case "svg":
+            return "xml";
+
         case "json":
+        case "jsonc":
+        case "json5":
             return "json";
 
         case "yaml":
         case "yml":
             return "yaml";
 
+        case "ini":
+        case "toml":
+        case "cfg":
+        case "conf":
+            return "ini";
+
         case "md":
+        case "mdx":
         case "markdown":
+        case "rst":
+        case "restructuredtext":
             return "markdown";
 
         default:

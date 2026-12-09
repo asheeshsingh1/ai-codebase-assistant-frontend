@@ -6,6 +6,7 @@ import {
     useState,
     ReactNode,
 } from "react";
+import axios from "axios";
 
 import {
     RepositoryFile,
@@ -19,9 +20,8 @@ export interface HighlightRange {
 
 interface CodeViewerContextValue {
     selectedFile: RepositoryFile | null;
-
     loading: boolean;
-
+    error: string | null;
     highlightRanges: HighlightRange[];
 
     openFile: (
@@ -47,6 +47,8 @@ export function CodeViewerProvider({
 
     const [loading, setLoading] =
         useState(false);
+    const [error, setError] =
+        useState<string | null>(null);
 
     const [highlightRanges, setHighlightRanges] =
         useState<HighlightRange[]>([]);
@@ -56,6 +58,7 @@ export function CodeViewerProvider({
         ranges: HighlightRange[],
     ) {
         setLoading(true);
+        setError(null);
 
         try {
             const file =
@@ -65,6 +68,13 @@ export function CodeViewerProvider({
 
             setSelectedFile(file);
             setHighlightRanges(ranges);
+        } catch (err) {
+            if (axios.isAxiosError(err)) {
+                const detail = err.response?.data?.detail;
+                setError(typeof detail === "string" ? detail : "Unable to load file.");
+            } else {
+                setError("Unable to load file.");
+            }
         } finally {
             setLoading(false);
         }
@@ -72,6 +82,7 @@ export function CodeViewerProvider({
 
     function closeFile() {
         setSelectedFile(null);
+        setError(null);
         setHighlightRanges([]);
     }
 
@@ -80,6 +91,7 @@ export function CodeViewerProvider({
             value={{
                 selectedFile,
                 loading,
+                error,
                 highlightRanges,
                 openFile,
                 closeFile,

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import axios from "axios";
 
 import { useChat } from "./useChat";
 import { useMessages } from "./useMessages";
@@ -63,14 +64,23 @@ export function useConversation(
                 ...prev,
                 assistantMessage,
             ]);
-        } catch {
+        } catch (err) {
+            let reason = "Sorry, something went wrong while answering your question.";
+            if (axios.isAxiosError(err)) {
+                const detail = err.response?.data?.detail;
+                if (typeof detail === "string" && detail) {
+                    reason = `Error: ${detail}`;
+                }
+            } else if (err instanceof Error && err.message) {
+                reason = `Error: ${err.message}`;
+            }
+
             setMessages((prev) => [
                 ...prev,
                 {
                     id: crypto.randomUUID(),
                     role: "assistant",
-                    content:
-                        "Sorry, something went wrong while answering your question.",
+                    content: reason,
                     citations: [],
                 },
             ]);

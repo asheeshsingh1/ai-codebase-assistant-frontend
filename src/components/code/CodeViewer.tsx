@@ -9,6 +9,7 @@ export default function CodeViewer() {
     const {
         selectedFile,
         loading,
+        error,
         highlightRanges,
     } = useCodeViewer();
 
@@ -16,6 +17,16 @@ export default function CodeViewer() {
         return (
             <div className="flex h-full items-center justify-center text-sm text-[#8d9bb1]">
                 Loading file...
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+                <div className="rounded-xl border border-red-400/35 bg-red-950/30 px-4 py-3 text-xs text-red-200">
+                    {error}
+                </div>
             </div>
         );
     }
