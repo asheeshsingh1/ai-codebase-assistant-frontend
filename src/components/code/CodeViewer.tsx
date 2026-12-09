@@ -41,12 +41,12 @@ export default function CodeViewer() {
     return (
         <div className="flex h-full w-full flex-col overflow-hidden bg-[#090e1c]">
             {/* Header */}
-            <div className="border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/70 px-5 py-3.5">
+            <div className="flex h-[54px] shrink-0 items-center justify-between gap-4 border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/70 px-5">
                 <h2 className="truncate font-mono text-xs font-semibold text-[#dbe6f9]">
                     {selectedFile.relative_path}
                 </h2>
 
-                <p className="mt-1 text-[11px] uppercase tracking-wider text-[#8198c4]">
+                <p className="shrink-0 text-[10px] font-bold tracking-wider uppercase text-[#8198c4]">
                     {selectedFile.language}
                 </p>
             </div>

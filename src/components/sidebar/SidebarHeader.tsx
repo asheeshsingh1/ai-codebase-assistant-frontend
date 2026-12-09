@@ -16,21 +16,21 @@ export default function SidebarHeader({
 }: Props) {
     return (
         <div
-            className={`border-b border-[rgba(151,168,194,0.16)] px-5 py-4 ${
+            className={`h-[54px] shrink-0 border-b border-[rgba(151,168,194,0.16)] ${
                 collapsed
-                    ? "flex justify-center"
-                    : "flex items-center justify-between"
+                    ? "flex items-center justify-center"
+                    : "flex items-center justify-between px-4"
             }`}
         >
             {!collapsed && (
-                <h2 className="font-display text-sm font-bold tracking-[0.08em] uppercase text-[#8198c4]">
-                    Repositories
+                <h2 className="font-display text-[10px] font-bold tracking-[1.4px] uppercase text-[#8198c4]">
+                    REPOSITORIES
                 </h2>
             )}
 
             <button
                 onClick={onToggle}
-                className="rounded-lg border border-transparent p-2 text-[#a9b5c7] transition hover:border-[rgba(151,168,194,0.2)] hover:bg-[#1b2940] hover:text-[#e8edf5]"
+                className="grid h-[30px] w-[30px] place-items-center rounded-lg border border-transparent text-[#a9b5c7] transition hover:border-[rgba(151,168,194,0.16)] hover:bg-[#1b2940] hover:text-[#e8edf5]"
                 title={
                     collapsed
                         ? "Expand Sidebar"
@@ -38,9 +38,9 @@ export default function SidebarHeader({
                 }
             >
                 {collapsed ? (
-                    <PanelLeftOpen size={20} />
+                    <PanelLeftOpen size={18} />
                 ) : (
-                    <PanelLeftClose size={20} />
+                    <PanelLeftClose size={18} />
                 )}
             </button>
         </div>

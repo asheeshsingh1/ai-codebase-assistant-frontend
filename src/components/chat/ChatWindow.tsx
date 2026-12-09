@@ -36,12 +36,12 @@ export default function ChatWindow() {
 
     return (
         <div className="flex h-full flex-col bg-[#0b1020]/40">
-            <div className="border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/55 px-5 py-4">
-                <h2 className="font-display text-base font-bold text-[#e8edf5]">
+            <div className="flex h-[54px] shrink-0 items-center justify-between gap-4 border-b border-[rgba(151,168,194,0.16)] bg-[#0f172a]/55 px-5">
+                <h2 className="truncate font-display text-sm font-bold text-[#e8edf5]">
                     {selectedRepository.name}
                 </h2>
 
-                <p className="mt-1 truncate text-xs text-[#8d9bb1]">
+                <p className="max-w-[55%] truncate text-[11px] text-[#8d9bb1]">
                     {selectedRepository.git_url}
                 </p>
             </div>

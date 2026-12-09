@@ -7,7 +7,7 @@ import {
 } from "react-resizable-panels";
 import { useEffect, useRef } from "react";
 import type { ImperativePanelHandle } from "react-resizable-panels";
-import { Code2 } from "lucide-react";
+import { Layers3 } from "lucide-react";
 
 import { useSidebar } from "@/context/SidebarContext";
 
@@ -50,33 +50,31 @@ export default function AppLayout() {
             <div className="pointer-events-none absolute top-24 -left-56 h-80 w-80 rounded-full bg-[#3979f6] opacity-15 blur-[80px]" />
             <div className="pointer-events-none absolute top-80 -right-52 h-72 w-72 rounded-full bg-[#14b88a] opacity-15 blur-[80px]" />
 
-            <header className="relative z-10 flex h-[68px] shrink-0 items-center justify-between border-b border-[rgba(151,168,194,0.16)] bg-[#090e1c]/55 px-6 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#3c69ce] to-[#23428d] text-white shadow-[0_7px_24px_rgba(43,92,198,0.28)]">
-                        <Code2 size={19} />
+            <header className="relative z-10 flex h-[68px] shrink-0 items-center justify-between border-b border-[rgba(151,168,194,0.16)] bg-[#090e1c]/60 px-6 backdrop-blur-md">
+                <a
+                    href={surfaceUrl}
+                    title="Back to Developer Surface"
+                    className="flex items-center gap-3"
+                >
+                    <span className="grid h-[38px] w-[38px] place-items-center rounded-[11px] bg-gradient-to-br from-[#3c69ce] to-[#23428d] text-white shadow-[0_7px_24px_rgba(43,92,198,0.26)]">
+                        <Layers3 size={20} />
                     </span>
-                    <div className="flex flex-col gap-0.5">
+                    <span className="flex flex-col gap-0.5">
                         <strong className="font-display text-sm font-bold tracking-[-0.2px] text-[#e8edf5]">
-                            AI Codebase Assistant
+                            Developer Surface
                         </strong>
                         <small className="text-[11px] text-[#8d9bb1]">
-                            Developer Surface · Code Intelligence
+                            AI Codebase Assistant
                         </small>
-                    </div>
-                </div>
+                    </span>
+                </a>
 
                 <div className="flex items-center gap-2.5 text-xs text-[#a9b5c7]">
-                    <a
-                        href={surfaceUrl}
-                        className="hidden items-center rounded-lg border border-[rgba(151,168,194,0.18)] bg-[#121c2f]/60 px-2.5 py-1.5 text-[11px] font-semibold text-[#a9c4ff] transition hover:-translate-y-px hover:border-[#91afff]/45 hover:text-[#e8efff] sm:inline-flex"
-                    >
-                        Developer Surface ↗
-                    </a>
-                    <div className="flex items-center gap-2 rounded-full border border-[rgba(151,168,194,0.16)] bg-[#111a2c]/70 px-2.5 py-1.5 text-[11px] font-semibold">
+                    <div className="flex items-center gap-2 rounded-full border border-[rgba(151,168,194,0.16)] bg-[#111a2c]/70 px-3 py-1.5 text-[11px] font-semibold">
                         <span className="h-[7px] w-[7px] rounded-full bg-[#45d3a3] shadow-[0_0_12px_rgba(69,211,163,0.55)]" />
-                        <span className="hidden sm:inline">Local · :3000</span>
+                        <span className="hidden sm:inline">Codebase Assistant · :3000</span>
                     </div>
-                    <div className="ml-1 grid h-8 w-8 place-items-center rounded-full border border-[#3b4a64] bg-[#1b2940] text-[10px] font-bold text-[#dce7f8]">
+                    <div className="grid h-[31px] w-[31px] place-items-center rounded-full border border-[#3b4a64] bg-[#1b2940] text-[10px] font-bold text-[#dce7f8]">
                         AS
                     </div>
                 </div>
@@ -90,9 +88,9 @@ export default function AppLayout() {
                     {/* Sidebar */}
                     <Panel
                         ref={sidebarRef}
-                        defaultSize={20}
-                        minSize={12}
-                        maxSize={35}
+                        defaultSize={18}
+                        minSize={14}
+                        maxSize={32}
                         collapsedSize={4}
                         collapsible
                         onCollapse={() => setCollapsed(true)}
@@ -105,7 +103,7 @@ export default function AppLayout() {
 
                     {/* Chat */}
                     <Panel
-                        defaultSize={35}
+                        defaultSize={37}
                         minSize={20}
                     >
                         <ChatWindow />
@@ -122,6 +120,16 @@ export default function AppLayout() {
                     </Panel>
                 </PanelGroup>
             </div>
+
+            <footer className="relative z-10 flex h-[44px] shrink-0 items-center justify-between gap-4 border-t border-[rgba(151,168,194,0.16)] bg-[#090e1c]/60 px-6 text-[11px] text-[#74829a]">
+                <span className="flex items-center gap-2">
+                    <Layers3 size={13} className="text-[#9ab5f5]" />
+                    <span>Developer Surface · AI Codebase Assistant</span>
+                </span>
+                <span className="hidden sm:inline">
+                    One starting point for your AI engineering tools
+                </span>
+            </footer>
         </div>
     );
 }
